@@ -1,0 +1,39 @@
+<section id="library" class="pane">
+    <div class="header">
+        <h2>📚 Digital Library</h2>
+        <p>Browse, download, like, and track your books</p>
+    </div>
+    <div class="lib-topbar card-glass" style="margin-bottom:1.5rem;">
+        <div class="lib-search-wrap">
+            <svg class="lib-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="libSearchMain" placeholder="Search by title, author, or category…"
+                   class="lib-search-input">
+        </div>
+        <div class="lib-filter-pills" id="libCategoryPills">
+            <button class="lib-pill active" data-cat="all">All</button>
+            <button class="lib-pill" data-cat="programming">Programming</button>
+            <button class="lib-pill" data-cat="mathematics">Mathematics</button>
+            <button class="lib-pill" data-cat="motivation">Motivation</button>
+            <button class="lib-pill" data-cat="languages">Languages</button>
+            <button class="lib-pill" data-cat="science">Science</button>
+            <button class="lib-pill" data-cat="liked">❤️ Liked</button>
+            <button class="lib-pill" data-cat="recent">🕐 Recently Viewed</button>
+        </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+        <span id="libResultCount" style="color:var(--text-muted);font-size:0.9rem;"></span>
+        <select id="libSort" style="width:auto;padding:0.5rem 0.9rem;">
+            <option value="default">Sort: Default</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+            <option value="liked">Liked First</option>
+            <option value="recent">Recently Viewed First</option>
+        </select>
+    </div>
+    <div class="lib-book-grid" id="libBookGrid"></div>
+    <p id="libNoResults" style="display:none;text-align:center;color:var(--text-muted);padding:3rem 0;">No books
+        found. Try a different search or filter.</p>
+</section>

@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register — Jarvis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="{% static 'jarwis_app/images/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'jarwis_app/css/register.css' %}">
+</head>
+<body>
+  <div class="card">
+    <h1>Register for Jarvis</h1>
+    <p class="subtitle">Create an account to get started.</p>
+
+    <form method="post" action="{% url 'register' %}">
+      {% csrf_token %}
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" placeholder="e.g., john_doe" required>
+
+      <label for="university_email">University email (@etud.ufar.am)</label>
+      <input class="email" type="email" name="university_email" id="university_email" placeholder="name@etud.ufar.am" required>
+
+      <label for="password1">Password</label>
+      <input type="password" name="password1" id="password1" placeholder="At least 6 characters" required>
+
+      <label for="password2">Confirm password</label>
+      <input type="password" name="password2" id="password2" placeholder="Confirm your password" required>
+
+      <button type="submit">Register</button>
+    </form>
+
+    {% if messages %}
+      <div id="authMessage" style="color: #f43f5e; margin-top: 1rem;">
+        {% for message in messages %}
+          {{ message }}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <p class="alt">
+      Already have an account? <a href="{% url 'login' %}">Login</a>
+    </p>
+  </div>
+</body>
+</html>

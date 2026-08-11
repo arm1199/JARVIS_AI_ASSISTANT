@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
+
+:root {
+  --bg-dark: #050511;
+  --bg-card: rgba(10, 15, 30, 0.75);
+  --bg-card-hover: rgba(255, 255, 255, 0.08);
+  --bg-glass: rgba(10, 15, 30, 0.65);
+  --text-main: #f9fafb;
+  --text-muted: #94a3b8;
+  --brand-primary: #7c5cff;
+  --brand-secondary: #2dd4bf;
+  --brand-tertiary: #f472b6;
+  --brand-quaternary: #fbbf24;
+  --brand-quinary: #a78bfa;
+  --gradient-main: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+  --gradient-secondary: linear-gradient(135deg, var(--brand-tertiary), var(--brand-quaternary));
+  --gradient-accent: linear-gradient(135deg, var(--brand-quinary), var(--brand-primary));
+  --gradient-mesh: radial-gradient(at 20% 80%, rgba(124, 92, 255, 0.15) 0px, transparent 50%), radial-gradient(at 80% 20%, rgba(45, 212, 191, 0.15) 0px, transparent 50%), radial-gradient(at 40% 40%, rgba(244, 114, 182, 0.1) 0px, transparent 50%);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --shadow-glow: 0 0 20px rgba(124, 92, 255, 0.2);
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(1200px 800px at 15% -10%, rgba(124, 92, 255, 0.15) 0%, transparent 60%), radial-gradient(900px 700px at 100% 0%, rgba(45, 212, 191, 0.1) 0%, transparent 50%), linear-gradient(180deg, #050511 0%, #0a0f1e 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-xl);
+  padding: 3rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3), var(--shadow-glow);
+  backdrop-filter: none;  /* ← no blur */
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+button {
+  padding: 1rem 2rem;
+  background: var(--gradient-main);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(124, 92, 255, 0.3);
+  margin-top: 1rem;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(124, 92, 255, 0.5);
+  filter: brightness(1.05);
+}
+
+.alt {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.alt a {
+  color: var(--brand-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.alt a:hover {
+  color: var(--brand-primary);
+  text-shadow: 0 0 8px rgba(124, 92, 255, 0.5);
+}
+
+#authMessage {
+  text-align: center;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  margin-top: 1rem;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 2rem;
+    margin: 1rem;
+  }
+  .card h1 {
+    font-size: 1.75rem;
+  }
+}

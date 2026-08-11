@@ -1,0 +1,57 @@
+<section id="dashboard" class="pane active">
+    <div class="header">
+        <h2>Dashboard</h2>
+        <p>Your command center at a glance</p>
+    </div>
+    <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card-glass">
+            <h3 style="margin-top:0;">Welcome back 👋</h3>
+            <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.6;">
+                Navigate your tasks, manage focus time, and explore your library. Everything you need is one
+                click away.
+            </p>
+            <button class="btn" style="margin-top:1rem;" onclick="switchTab('ai-assistant')">Talk to AI Jarvis
+            </button>
+        </div>
+        <div class="card-glass">
+            <h3 style="margin-top:0;">Quick Stats</h3>
+            <div style="display:flex;gap:1.5rem;margin-top:1rem;">
+                <div>
+                    <div style="font-size:1.8rem;font-weight:bold;color:var(--brand-primary);"
+                         id="dashTodoCount">0
+                    </div>
+                    <div style="font-size:0.85rem;color:var(--text-muted);">To-Dos</div>
+                </div>
+                <div>
+                    <div style="font-size:1.8rem;font-weight:bold;color:var(--brand-secondary);"
+                         id="dashEventCount">0
+                    </div>
+                    <div style="font-size:0.85rem;color:var(--text-muted);">Events</div>
+                </div>
+                <div>
+                    <div style="font-size:1.8rem;font-weight:bold;color:#f59e0b;" id="dashLibCount">0</div>
+                    <div style="font-size:0.85rem;color:var(--text-muted);">Books Liked</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recently Viewed Books (preview) -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.75rem;">
+        <div>
+            <h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">Recently Viewed
+                Books</h3>
+            <p style="margin:0.2rem 0 0;color:var(--text-muted);font-size:0.85rem;">Pick up where you left
+                off</p>
+        </div>
+        <button class="btn btn-ghost" style="font-size:0.85rem;padding:0.5rem 1rem;"
+                onclick="switchTab('library')">Browse Library →
+        </button>
+    </div>
+    <div id="dashRecentBooks" class="dash-recent-grid"></div>
+    <div id="dashRecentEmpty" class="dash-recent-empty" style="display:none;">
+        <div style="font-size:3rem;margin-bottom:0.75rem;opacity:0.5;">📚</div>
+        <p style="color:var(--text-muted);margin:0 0 1.25rem;">No books liked yet</p>
+        <button class="btn" onclick="switchTab('library')">Explore the Library</button>
+    </div>
+</section>

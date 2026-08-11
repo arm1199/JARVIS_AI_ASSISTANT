@@ -1,0 +1,1448 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Profile — Jarvis</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'jarwis_app/images/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'jarwis_app/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'jarwis_app/css/profile.css' %}">
+    <script src="{% static 'jarwis_app/js/dark_light.js' %}" defer></script>
+    <style>
+        .profile-message.success {
+            color: #2dd4bf;
+            background: rgba(45,212,191,0.1);
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            border-left: 3px solid #2dd4bf;
+        }
+        .profile-message.error {
+            color: #f43f5e;
+            background: rgba(244,63,94,0.1);
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            border-left: 3px solid #f43f5e;
+        }
+        .field-group.required .field-label::after {
+            content: '*';
+            color: #f43f5e;
+            margin-left: 4px;
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1100;
+            animation: fadeSlide 0.3s ease;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: rgba(10,15,30,0.9);
+            backdrop-filter: blur(12px);
+            border-left: 4px solid;
+            font-size: 0.9rem;
+            color: #e5e7eb;
+        }
+        .toast-message.success { border-left-color: #2dd4bf; }
+        .toast-message.error { border-left-color: #f43f5e; }
+        .readonly-field {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            cursor: not-allowed;
+        }
+        
+        /* Enhanced Theme Selector Styles */
+        .theme-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .theme-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-main);
+            opacity: 0.8;
+        }
+        
+        .theme-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .theme-section-title .icon {
+            font-size: 1.3rem;
+        }
+        
+        .theme-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            position: relative;
+        }
+        
+        /* Theme selector responsive layout */
+        @media (max-width: 640px) {
+            .theme-selector {
+                grid-template-columns: 1fr;
+                gap: 0.875rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .theme-selector {
+                gap: 0.75rem;
+            }
+        }
+        
+        .theme-option {
+            position: relative;
+            background: var(--bg-card);
+            border: 2px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        /* Theme option responsive padding */
+        @media (max-width: 768px) {
+            .theme-option {
+                padding: 1rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .theme-option {
+                padding: 0.875rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .theme-option {
+                padding: 0.75rem;
+            }
+        }
+        
+        .theme-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-main);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+        
+        .theme-option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(124, 92, 255, 0.3);
+            border-color: var(--brand-primary);
+        }
+        
+        .theme-option:hover::before {
+            opacity: 0.1;
+        }
+        
+        .theme-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .theme-option input[type="radio"]:checked + .theme-content {
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .theme-option input[type="radio"]:checked ~ .theme-check {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .theme-option input[type="radio"]:checked ~ .theme-glow {
+            opacity: 1;
+        }
+        
+        .theme-content {
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));
+        }
+        
+        .theme-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+        
+        .theme-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+        
+        .theme-check {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 24px;
+            height: 24px;
+            background: var(--gradient-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 2;
+        }
+        
+        .theme-glow {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-main);
+            border-radius: var(--radius-md);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+            filter: blur(8px);
+        }
+        
+        .theme-preview {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            justify-content: center;
+        }
+        
+        .theme-preview-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        
+        .theme-dark .theme-preview-dot:nth-child(1) { background: #030305; }
+        .theme-dark .theme-preview-dot:nth-child(2) { background: #7c5cff; }
+        .theme-dark .theme-preview-dot:nth-child(3) { background: #2dd4bf; }
+        
+        .theme-light .theme-preview-dot:nth-child(1) { background: #f8fafc; }
+        .theme-light .theme-preview-dot:nth-child(2) { background: #7c5cff; }
+        .theme-light .theme-preview-dot:nth-child(3) { background: #2dd4bf; }
+        
+        /* Enhanced Profile Shell with reduced animations */
+        .profile-shell {
+            min-height: 100vh;
+            background: var(--bg-dark);
+            background-image: var(--gradient-mesh);
+            background-attachment: scroll;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Profile page responsive breakpoints */
+        @media (max-width: 1536px) {
+            .profile-shell {
+                padding: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 1280px) {
+            .profile-shell {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .profile-shell {
+                padding: 1.25rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-shell {
+                padding: 1rem;
+                min-height: auto;
+                align-items: flex-start;
+                padding-top: 2rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .profile-shell {
+                padding: 0.75rem;
+                padding-top: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-shell {
+                padding: 0.5rem;
+                padding-top: 1rem;
+            }
+        }
+        
+        .profile-shell::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, 
+                transparent 0deg, 
+                rgba(99, 102, 241, 0.06) 72deg, 
+                transparent 144deg, 
+                rgba(8, 145, 178, 0.04) 216deg, 
+                transparent 288deg, 
+                rgba(79, 70, 229, 0.05) 360deg);
+            animation: rotate 60s linear infinite;
+            z-index: 0;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xl);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+            max-width: 1000px;
+            width: 100%;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        /* Profile card responsive sizing */
+        @media (max-width: 1536px) {
+            .profile-card {
+                max-width: 1100px;
+                padding: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 1280px) {
+            .profile-card {
+                max-width: 1000px;
+                padding: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .profile-card {
+                max-width: 900px;
+                padding: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-card {
+                max-width: 100%;
+                padding: 1.5rem;
+                border-radius: var(--radius-lg);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .profile-card {
+                padding: 1.25rem;
+                border-radius: var(--radius-md);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-card {
+                padding: 1rem;
+                border-radius: var(--radius-sm);
+            }
+        }
+        
+        /* Simplified animations */
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-main);
+        }
+        
+        
+        /* Enhanced Profile Header */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(124, 92, 255, 0.3);
+        }
+        
+        /* Avatar responsive sizing */
+        @media (max-width: 1024px) {
+            .profile-avatar {
+                width: 90px;
+                height: 90px;
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+                margin-bottom: 1.25rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .profile-avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                margin-bottom: 0.875rem;
+            }
+        }
+        
+        
+        .profile-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Title responsive typography */
+        @media (max-width: 1024px) {
+            .profile-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-title {
+                font-size: 1.6rem;
+                margin-bottom: 0.4rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .profile-title {
+                font-size: 1.4rem;
+                margin-bottom: 0.375rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-title {
+                font-size: 1.25rem;
+                margin-bottom: 0.325rem;
+            }
+        }
+        
+        .profile-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+        
+        /* Subtitle responsive typography */
+        @media (max-width: 1024px) {
+            .profile-subtitle {
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-subtitle {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .profile-subtitle {
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-subtitle {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Modern Form Styling */
+        .field-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .field-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .profile-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+        
+        /* Input responsive sizing */
+        @media (max-width: 1024px) {
+            .profile-input {
+                padding: 0.9rem 1.1rem;
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-input {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .profile-input {
+                padding: 0.75rem 0.9rem;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-input {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+        
+        .profile-input:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            background: var(--bg-card-hover);
+            box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .profile-input:hover {
+            border-color: rgba(124, 92, 255, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        /* Enhanced Button Styling */
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Button responsive sizing */
+        @media (max-width: 1024px) {
+            .btn {
+                padding: 0.9rem 1.8rem;
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .btn {
+                padding: 0.7rem 1.3rem;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .btn {
+                padding: 0.6rem 1.1rem;
+                font-size: 0.8rem;
+                letter-spacing: 0.25px;
+            }
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-main);
+            color: white;
+            box-shadow: 0 8px 25px rgba(124, 92, 255, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(124, 92, 255, 0.5);
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--border-glass);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-ghost:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--brand-primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Modern Section Styling */
+        .profile-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Section responsive spacing */
+        @media (max-width: 1024px) {
+            .profile-section {
+                padding: 1.25rem;
+                margin-bottom: 1.25rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-section {
+                padding: 1rem;
+                margin-bottom: 1rem;
+                border-radius: var(--radius-md);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .profile-section {
+                padding: 0.875rem;
+                margin-bottom: 0.875rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-section {
+                padding: 0.75rem;
+                margin-bottom: 0.75rem;
+                border-radius: var(--radius-sm);
+            }
+        }
+        
+        .profile-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-secondary);
+            opacity: 0.8;
+        }
+        
+        .profile-section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .profile-section-title .icon {
+            font-size: 1.5rem;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Enhanced Message Styling */
+        .profile-message {
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            margin-top: 1rem;
+            font-weight: 500;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .profile-message.success {
+            background: linear-gradient(135deg, rgba(45, 212, 191, 0.1), rgba(45, 212, 191, 0.05));
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            color: #2dd4bf;
+        }
+        
+        .profile-message.error {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.1), rgba(244, 63, 94, 0.05));
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            color: #f43f5e;
+        }
+        
+        /* Footer Actions */
+        .profile-footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-glass);
+        }
+        
+        /* Loading States */
+        .btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+            position: relative;
+        }
+        
+        .btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Enhanced Mobile Optimizations */
+        @media (max-width: 768px) {
+            .profile-shell {
+                padding: 1rem;
+                padding-bottom: 2rem;
+            }
+            
+            .profile-card {
+                padding: 1.5rem;
+                border-radius: var(--radius-lg);
+            }
+            
+            .theme-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Mobile header adjustments */
+            .profile-header {
+                margin-bottom: 2rem;
+            }
+            
+            /* Mobile form improvements */
+            .field-group {
+                margin-bottom: 1.25rem;
+            }
+            
+            /* Mobile button stack */
+            .profile-footer-actions {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            
+            .profile-footer-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        /* Small mobile phones (480px and below) */
+        @media (max-width: 480px) {
+            .profile-shell {
+                padding: 0.75rem;
+                padding-bottom: 1.5rem;
+            }
+            
+            .profile-card {
+                padding: 1rem;
+                border-radius: var(--radius-md);
+            }
+            
+            /* Compact mobile layout */
+            .profile-header {
+                margin-bottom: 1.5rem;
+            }
+            
+            .profile-section {
+                margin-bottom: 1rem;
+            }
+            
+            /* Mobile form spacing */
+            .field-group {
+                margin-bottom: 1rem;
+            }
+            
+            .field-label {
+                font-size: 0.85rem;
+                margin-bottom: 0.375rem;
+            }
+            
+            /* Mobile input optimizations */
+            .profile-input {
+                padding: 0.75rem 0.875rem;
+                font-size: 0.85rem;
+            }
+            
+            /* Mobile button sizing */
+            .btn {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.85rem;
+                width: 100%;
+            }
+            
+            /* Mobile session management */
+            .profile-section:last-child > div[style*="flex"] {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .profile-section:last-child .btn {
+                width: 100%;
+            }
+            
+            /* Mobile theme options */
+            .theme-option {
+                padding: 1rem;
+            }
+            
+            .theme-icon {
+                font-size: 1.5rem;
+                margin-bottom: 0.375rem;
+            }
+            
+            .theme-name {
+                font-size: 0.9rem;
+            }
+            
+            .theme-desc {
+                font-size: 0.75rem;
+            }
+        }
+        
+        /* Extra small phones (360px and below) */
+        @media (max-width: 360px) {
+            .profile-shell {
+                padding: 0.5rem;
+                padding-bottom: 1rem;
+            }
+            
+            .profile-card {
+                padding: 0.875rem;
+            }
+            
+            .profile-avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+            
+            .profile-title {
+                font-size: 1.1rem;
+            }
+            
+            .profile-subtitle {
+                font-size: 0.75rem;
+            }
+            
+            .profile-section-title {
+                font-size: 1.1rem;
+                gap: 0.5rem;
+            }
+            
+            .theme-section-title {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Mobile Touch Optimizations */
+        @media (max-width: 768px) {
+            /* Better touch targets */
+            .btn {
+                min-height: 48px;
+                touch-action: manipulation;
+            }
+            
+            .profile-input {
+                min-height: 44px;
+                touch-action: manipulation;
+            }
+            
+            .theme-option {
+                min-height: 44px;
+                touch-action: manipulation;
+            }
+            
+            /* Mobile scroll improvements */
+            .profile-card {
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            /* Mobile focus states */
+            .profile-input:focus {
+                transform: none;
+            }
+            
+            .btn:hover {
+                transform: none;
+            }
+            
+            .btn:active {
+                transform: scale(0.98);
+            }
+        }
+        
+        /* Mobile visual enhancements */
+        @media (max-width: 480px) {
+            /* Better mobile shadows */
+            .profile-card {
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            }
+            
+            .profile-section {
+                box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.1);
+            }
+            
+            /* Mobile animations */
+            .profile-section {
+                animation: slideUp 0.4s ease-out;
+            }
+            
+            .profile-section:nth-child(2) { animation-delay: 0.1s; }
+            .profile-section:nth-child(3) { animation-delay: 0.2s; }
+            .profile-section:nth-child(4) { animation-delay: 0.3s; }
+        }
+        
+        /* Mobile status indicators */
+        @media (max-width: 480px) {
+            .profile-meta {
+                font-size: 0.75rem;
+                margin-top: 0.375rem;
+                opacity: 0.8;
+            }
+            
+            .readonly-field {
+                font-size: 0.85rem;
+                padding: 0.625rem 0.875rem;
+            }
+        }
+        
+        /* Mobile safe area support */
+        @supports (padding: max(0px)) {
+            @media (max-width: 480px) {
+                .profile-shell {
+                    padding-left: max(0.75rem, env(safe-area-inset-left));
+                    padding-right: max(0.75rem, env(safe-area-inset-right));
+                    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="profile-shell">
+    <div class="profile-card">
+        <!-- Enhanced Profile Header -->
+        <div class="profile-header">
+            <div class="profile-avatar">{{ user.username|first|upper }}</div>
+            <div class="profile-title">Account Profile</div>
+            <div class="profile-subtitle">Manage your credentials and preferences</div>
+        </div>
+
+        <!-- Account Details Section -->
+        <div class="profile-section">
+            <div class="profile-section-title">
+                <span class="icon">👤</span>
+                <span>Account Details</span>
+            </div>
+
+            <form method="post" action="{% url 'profile' %}" id="profileInfoForm">
+                {% csrf_token %}
+                <div class="field-group required">
+                    <label class="field-label" for="username">Username</label>
+                    <input id="username" class="profile-input" type="text" name="username"
+                           value="{{ user.username }}" required>
+                    <div class="profile-meta">Used for login. Must be unique.</div>
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="email">University email (permanent)</label>
+                    <div class="readonly-field" id="email">{{ profile.university_email }}</div>
+                    <div class="profile-meta">Email cannot be changed. Contact support if needed.</div>
+                </div>
+                <button type="submit" class="btn btn-primary" id="saveProfileBtn">💾 Save Changes</button>
+                <div id="profileMessage" class="profile-message"></div>
+            </form>
+        </div>
+
+        <!-- Security Section -->
+        <div class="profile-section">
+            <div class="profile-section-title">
+                <span class="icon">🔒</span>
+                <span>Security</span>
+            </div>
+
+            <form method="post" action="{% url 'change_password' %}" id="passwordForm">
+                {% csrf_token %}
+                <div class="field-group required">
+                    <label class="field-label" for="old_password">Current Password</label>
+                    <input id="old_password" class="profile-input" type="password" name="old_password" required autocomplete="current-password">
+                </div>
+                <div class="field-group required">
+                    <label class="field-label" for="new_password1">New Password</label>
+                    <input id="new_password1" class="profile-input" type="password" name="new_password1" required autocomplete="new-password">
+                    <div class="profile-meta">Minimum 8 characters, not too common.</div>
+                </div>
+                <div class="field-group required">
+                    <label class="field-label" for="new_password2">Confirm New Password</label>
+                    <input id="new_password2" class="profile-input" type="password" name="new_password2" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn btn-primary" id="updatePwdBtn">🔄 Update Password</button>
+                <div id="passwordMessage" class="profile-message"></div>
+            </form>
+        </div>
+
+        <!-- Enhanced Theme Section -->
+        <div class="theme-section">
+            <div class="theme-section-title">
+                <span class="icon">🎨</span>
+                <span>Appearance Theme</span>
+            </div>
+            <div class="theme-selector">
+                <label class="theme-option theme-dark">
+                    <input type="radio" name="theme" value="dark" checked>
+                    <div class="theme-content">
+                        <span class="theme-icon">🌙</span>
+                        <div class="theme-name">Dark Mode</div>
+                        <div class="theme-desc">Easy on the eyes, perfect for night</div>
+                        <div class="theme-preview">
+                            <div class="theme-preview-dot"></div>
+                            <div class="theme-preview-dot"></div>
+                            <div class="theme-preview-dot"></div>
+                        </div>
+                    </div>
+                    <div class="theme-check">✓</div>
+                    <div class="theme-glow"></div>
+                </label>
+                <label class="theme-option theme-light">
+                    <input type="radio" name="theme" value="light">
+                    <div class="theme-content">
+                        <span class="theme-icon">☀️</span>
+                        <div class="theme-name">Light Mode</div>
+                        <div class="theme-desc">Bright and clean, great for daytime</div>
+                        <div class="theme-preview">
+                            <div class="theme-preview-dot"></div>
+                            <div class="theme-preview-dot"></div>
+                            <div class="theme-preview-dot"></div>
+                        </div>
+                    </div>
+                    <div class="theme-check">✓</div>
+                    <div class="theme-glow"></div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Session Management -->
+        <div class="profile-section">
+            <div class="profile-section-title">
+                <span class="icon">🔌</span>
+                <span>Session Management</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <div style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.5rem;">Current Session Status</div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="width: 8px; height: 8px; background: #2dd4bf; border-radius: 50%; animation: pulse 2s ease-in-out infinite;"></span>
+                        <span style="font-size:0.85rem;color:var(--text-main);">Active Session</span>
+                    </div>
+                </div>
+                <a href="{% url 'logout' %}" class="btn btn-ghost" style="background: rgba(244,63,94,0.1); border-color: #f43f5e; color: #f43f5e;">🚪 Logout</a>
+            </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="profile-footer-actions">
+            <div>
+                <div style="font-size:0.9rem;color:var(--text-muted);">� Member since {{ user.date_joined|date:"F Y" }}</div>
+            </div>
+            <a href="{% url 'jarwis' %}" class="btn-back">← Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<!-- Toast message container -->
+<div id="toastContainer" class="toast-message" style="display: none;"></div>
+
+<script>
+    // Display Django messages as toasts
+    const messages = [
+        {% for message in messages %}
+            { text: "{{ message|escapejs }}", tags: "{{ message.tags }}" },
+        {% endfor %}
+    ];
+    function showToast(text, type) {
+        const toast = document.getElementById('toastContainer');
+        toast.textContent = text;
+        toast.className = `toast-message ${type === 'error' ? 'error' : 'success'}`;
+        toast.style.display = 'block';
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 4000);
+    }
+    messages.forEach(msg => {
+        if (msg.text) showToast(msg.text, msg.tags.includes('error') ? 'error' : 'success');
+    });
+
+    // Profile form submission with loading state
+    const profileForm = document.getElementById('profileInfoForm');
+    const saveBtn = document.getElementById('saveProfileBtn');
+    if (profileForm) {
+        profileForm.addEventListener('submit', function(e) {
+            saveBtn.disabled = true;
+            saveBtn.textContent = '⏳ Saving...';
+            setTimeout(() => {
+                saveBtn.disabled = false;
+                saveBtn.textContent = '💾 Save changes';
+            }, 5000);
+        });
+    }
+
+    // Password form validation
+    const pwdForm = document.getElementById('passwordForm');
+    const pwdBtn = document.getElementById('updatePwdBtn');
+    if (pwdForm) {
+        pwdForm.addEventListener('submit', function(e) {
+            const newPwd = document.getElementById('new_password1').value;
+            const confirmPwd = document.getElementById('new_password2').value;
+            if (newPwd !== confirmPwd) {
+                e.preventDefault();
+                document.getElementById('passwordMessage').innerHTML = '<span class="error">❌ Passwords do not match.</span>';
+                return;
+            }
+            if (newPwd.length < 8) {
+                e.preventDefault();
+                document.getElementById('passwordMessage').innerHTML = '<span class="error">❌ Password must be at least 8 characters.</span>';
+                return;
+            }
+            pwdBtn.disabled = true;
+            pwdBtn.textContent = '⏳ Updating...';
+        });
+    }
+
+    // Mobile-specific enhancements
+    document.addEventListener('DOMContentLoaded', function() {
+        // Detect mobile device
+        const isMobile = window.innerWidth <= 768;
+        
+        if (isMobile) {
+            // Add mobile-specific class to body
+            document.body.classList.add('mobile-device');
+            
+            // Improve mobile form interactions
+            const inputs = document.querySelectorAll('.profile-input');
+            inputs.forEach(input => {
+                // Add better mobile focus handling
+                input.addEventListener('focus', function() {
+                    // Scroll input into view smoothly
+                    setTimeout(() => {
+                        this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                });
+                
+                // Add mobile keyboard handling
+                input.addEventListener('blur', function() {
+                    // Smooth scroll back when keyboard closes
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // Mobile theme selector improvements
+            const themeOptions = document.querySelectorAll('.theme-option');
+            themeOptions.forEach(option => {
+                // Add touch feedback
+                option.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                option.addEventListener('touchend', function() {
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+            
+            // Mobile button improvements
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                // Add touch feedback
+                button.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                button.addEventListener('touchend', function() {
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        }
+        
+        // Enhanced Theme switching functionality using ThemeManager
+        const initializeThemeSelector = () => {
+            if (window.themeManager) {
+                const themeOptions = document.querySelectorAll('input[name="theme"]');
+                const currentTheme = window.themeManager.getCurrentTheme();
+                
+                // Set initial theme
+                const radioInput = document.querySelector(`input[name="theme"][value="${currentTheme}"]`);
+                if (radioInput) {
+                    radioInput.checked = true;
+                }
+                
+                // Handle theme changes with enhanced feedback
+                themeOptions.forEach(option => {
+                    option.addEventListener('change', function() {
+                        const theme = this.value;
+                        if (window.themeManager) {
+                            window.themeManager.applyTheme(theme);
+                            
+                            // Show enhanced toast notification
+                            const themeName = theme === 'dark' ? 'Dark Mode' : 'Light Mode';
+                            const themeIcon = theme === 'dark' ? '🌙' : '☀️';
+                            showToast(`${themeIcon} Theme changed to ${themeName}`, 'success');
+                        }
+                    });
+                });
+                
+                // Add hover effects to theme options (desktop only)
+                if (!isMobile) {
+                    const themeOptionElements = document.querySelectorAll('.theme-option');
+                    themeOptionElements.forEach(option => {
+                        option.addEventListener('mouseenter', function() {
+                            this.style.transform = 'translateY(-6px) scale(1.02)';
+                        });
+                        
+                        option.addEventListener('mouseleave', function() {
+                            if (!this.querySelector('input:checked')) {
+                                this.style.transform = '';
+                            }
+                        });
+                    });
+                }
+                
+                console.log('🎨 Theme selector initialized successfully');
+            } else {
+                // Retry after a short delay
+                setTimeout(initializeThemeSelector, 100);
+            }
+        };
+        
+        initializeThemeSelector();
+        
+        // Listen for theme changes from other sources
+        document.addEventListener('themeChanged', function(e) {
+            const theme = e.detail.theme;
+            const radioInput = document.querySelector(`input[name="theme"][value="${theme}"]`);
+            if (radioInput && !radioInput.checked) {
+                radioInput.checked = true;
+                
+                // Add animation to the selected option
+                const option = radioInput.closest('.theme-option');
+                if (option) {
+                    option.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        option.style.transform = '';
+                    }, 300);
+                }
+            }
+        });
+        
+        // Mobile viewport handling
+        if (isMobile) {
+            // Handle viewport height changes (mobile keyboard)
+            let initialViewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            
+            const handleViewportChange = () => {
+                const currentViewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+                const heightDifference = initialViewportHeight - currentViewportHeight;
+                
+                if (heightDifference > 150) {
+                    // Keyboard is likely open
+                    document.body.classList.add('keyboard-open');
+                } else {
+                    // Keyboard is likely closed
+                    document.body.classList.remove('keyboard-open');
+                }
+            };
+            
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', handleViewportChange);
+            } else {
+                window.addEventListener('resize', handleViewportChange);
+            }
+        }
+    });
+</script>
+</body>
+</html>

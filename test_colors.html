@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color System Test</title>
+    <link rel="stylesheet" href="/jarwis_app/static/jarwis_app/css/jarwis.css">
+    <style>
+        body {
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .color-section {
+            margin-bottom: 3rem;
+        }
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .color-card {
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+            font-weight: 500;
+        }
+        .btn-section {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle btn" onclick="toggleTheme()">Toggle Theme</button>
+    
+    <div class="test-container">
+        <h1>Deep Green, Blue, and Violet Color System</h1>
+        <p>Testing the new harmonious color palette with smooth animations.</p>
+        
+        <div class="color-section">
+            <h2>Primary Colors</h2>
+            <div class="color-grid">
+                <div class="color-card" style="background: #6b46c1;">Primary Violet</div>
+                <div class="color-card" style="background: #1e3a5f;">Deep Blue</div>
+                <div class="color-card" style="background: #276749;">Forest Green</div>
+                <div class="color-card" style="background: #553c9a;">Deep Purple</div>
+            </div>
+        </div>
+        
+        <div class="color-section">
+            <h2>UI Components</h2>
+            <div class="card-glass">
+                <h3>Glass Card Component</h3>
+                <p>This is a card with glassmorphism effect and smooth transitions.</p>
+            </div>
+        </div>
+        
+        <div class="color-section">
+            <h2>Button Styles</h2>
+            <div class="btn-section">
+                <button class="btn">Primary Button</button>
+                <button class="btn-ghost">Ghost Button</button>
+                <button class="btn-danger">Danger Button</button>
+            </div>
+        </div>
+        
+        <div class="color-section">
+            <h2>Input Fields</h2>
+            <div style="max-width: 400px;">
+                <input type="text" placeholder="Type something here..." style="margin-bottom: 1rem;">
+                <select style="width: 100%; padding: 0.8rem;">
+                    <option>Select an option</option>
+                    <option>Option 1</option>
+                    <option>Option 2</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="color-section">
+            <h2>Navigation Demo</h2>
+            <div class="nav" style="max-width: 300px;">
+                <button class="active">Active Item</button>
+                <button>Normal Item</button>
+                <button>Another Item</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/jarwis_app/static/jarwis_app/js/dark_light.js"></script>
+    <script>
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+        }
+        
+        // Initialize theme
+        document.documentElement.setAttribute('data-theme', 'dark');
+    </script>
+</body>
+</html>

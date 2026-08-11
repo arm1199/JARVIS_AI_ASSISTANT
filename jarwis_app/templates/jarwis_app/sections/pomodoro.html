@@ -1,0 +1,213 @@
+<section id="pomodoro" class="pane">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; width:100%; margin-bottom: 1.5rem;">
+        <div>
+            <h1>Pomodoro Timer</h1>
+            <p>Focus and manage your time</p>
+        </div>
+        <button id="pomodoroHelpBtn" onclick="openPomodoroHelp()" style="
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        border: 2px solid var(--border-glass);
+        background: var(--bg-card);
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        transition: all 0.2s;
+    " onmouseover="this.style.borderColor='#7c5cff';this.style.color='#7c5cff'"
+                onmouseout="this.style.borderColor='';this.style.color=''">?
+        </button>
+    </div>
+
+
+    <!-- Timer / History toggle -->
+    <div class="pomo-view-tabs">
+        <button class="active" data-pomo-view="timer" id="pomoViewTimer">Timer</button>
+        <button data-pomo-view="history" id="pomoViewHistory">History</button>
+    </div>
+
+    <!-- TIMER VIEW -->
+    <div id="pomoTimerView">
+        <div class="card-glass" style="max-width: 500px; margin: 0 auto; text-align: center;">
+            <div class="mode-tabs">
+                <button class="active" data-mode="work">Work (25m)</button>
+                <button data-mode="short">Short Break (5m)</button>
+                <button data-mode="long">Long Break (15m)</button>
+            </div>
+            <div class="pomodoro-display" id="pomodoroTime">25:00</div>
+            <div class="pomodoro-controls">
+                <button class="btn" id="pomodoroToggle">Start</button>
+                <button class="btn btn-danger" id="pomodoroReset">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HISTORY VIEW -->
+    <div id="pomoHistoryView" style="display:none;">
+        <div class="history-filters" id="historyFilters">
+            <button class="history-filter-btn active" data-filter="7d">7 Days</button>
+            <button class="history-filter-btn" data-filter="30d">30 Days</button>
+            <button class="history-filter-btn" data-filter="3mo">3 Months</button>
+            <button class="history-filter-btn" data-filter="month">This Month</button>
+            <button class="history-filter-btn" data-filter="custom">Custom</button>
+            <button class="history-filter-btn" data-filter="all">All Time</button>
+            <button class="btn" id="exportPdfBtn"
+                    style="padding: 0.45rem 1rem; font-size: 0.85rem; margin-left: auto;">Export PDF
+            </button>
+        </div>
+        <div class="custom-range-row" id="customRangeRow" style="display:none;">
+            <input type="date" id="historyFrom"/>
+            <span style="color:var(--text-muted);">to</span>
+            <input type="date" id="historyTo"/>
+            <button class="btn" id="applyCustomRange" style="padding:0.5rem 1rem;">Apply</button>
+        </div>
+        <div class="history-insights" id="historyInsights">
+            <div class="insight-card" id="insightBestDay">
+                <div class="insight-value">—</div>
+                <div class="insight-label">Best Day</div>
+            </div>
+            <div class="insight-card" id="insightAvgDay">
+                <div class="insight-value">—</div>
+                <div class="insight-label">Avg / Day</div>
+            </div>
+            <div class="insight-card" id="insightTotalTime">
+                <div class="insight-value">—</div>
+                <div class="insight-label">Total Focus</div>
+            </div>
+            <div class="insight-card" id="insightSessions">
+                <div class="insight-value">—</div>
+                <div class="insight-label">Sessions</div>
+            </div>
+        </div>
+        <div class="card-glass" style="margin-top:1rem;"><h3 style="margin-top:0;">Focus Trend</h3>
+            <canvas id="historyChart" width="800" height="260"></canvas>
+        </div>
+        <div class="card-glass" style="margin-top:1rem;"><h3 style="margin-top:0;">Session Log</h3>
+            <div class="history-list" id="historyList"><p style="color:var(--text-muted);text-align:center;">No
+                sessions yet.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Pomodoro Help Modal -->
+<div id="pomodoroHelpOverlay" onclick="closePomodoroHelp(event)" style="
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+">
+    <div style="
+        background: var(--bg-card);
+        border: 1px solid var(--border-glass);
+        border-radius: 16px;
+        padding: 2rem;
+        max-width: 480px;
+        width: 90%;
+        position: relative;
+        animation: fadeInUp 0.25s ease;
+    " onclick="event.stopPropagation()">
+
+        <!-- Close X -->
+        <button onclick="closePomodoroHelp()" style="
+            position: absolute; top: 1rem; right: 1rem;
+            background: transparent; border: none;
+            color: var(--text-muted); font-size: 1.2rem;
+            cursor: pointer; transition: color 0.2s;
+        " onmouseover="this.style.color='#fff'" onmouseout="this.style.color=''">✕
+        </button>
+
+        <!-- Content -->
+        <h2 style="margin: 0 0 0.4rem; font-family:'Space Grotesk',sans-serif; color: var(--text-main);">
+            🍅 What is Pomodoro?
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0 0 1.25rem; line-height: 1.6;">
+            The Pomodoro Technique is a time management method that breaks work into focused intervals separated by
+            short breaks.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+
+            <div style="display:flex; gap: 0.75rem; align-items: flex-start;">
+                <span style="font-size:1.3rem;">🎯</span>
+                <div>
+                    <div style="font-weight:600; color: var(--text-main); margin-bottom:0.2rem;">Work — 25 min</div>
+                    <div style="color: var(--text-muted); font-size:0.85rem;">Pick one task. Work on it with full focus.
+                        No distractions.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap: 0.75rem; align-items: flex-start;">
+                <span style="font-size:1.3rem;">☕</span>
+                <div>
+                    <div style="font-weight:600; color: var(--text-main); margin-bottom:0.2rem;">Short Break — 5 min
+                    </div>
+                    <div style="color: var(--text-muted); font-size:0.85rem;">Step away. Stretch, drink water, rest your
+                        eyes.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap: 0.75rem; align-items: flex-start;">
+                <span style="font-size:1.3rem;">🛋️</span>
+                <div>
+                    <div style="font-weight:600; color: var(--text-main); margin-bottom:0.2rem;">Long Break — 15 min
+                    </div>
+                    <div style="color: var(--text-muted); font-size:0.85rem;">After 4 pomodoros, take a longer break to
+                        fully recharge.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap: 0.75rem; align-items: flex-start;">
+                <span style="font-size:1.3rem;">🔁</span>
+                <div>
+                    <div style="font-weight:600; color: var(--text-main); margin-bottom:0.2rem;">Repeat</div>
+                    <div style="color: var(--text-muted); font-size:0.85rem;">Each cycle = 1 Pomodoro. Track them in
+                        History to see your progress.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="
+            margin-top: 1.5rem;
+            padding: 0.75rem 1rem;
+            background: rgba(124,92,255,0.1);
+            border: 1px solid rgba(124,92,255,0.25);
+            border-radius: 10px;
+            color: #c4b5fd;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        ">
+            💡 <strong>Pro tip:</strong> If interrupted mid-session, restart the timer. The goal is unbroken focus, not
+            just time passing.
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<script>
+    function openPomodoroHelp() {
+        document.getElementById('pomodoroHelpOverlay').style.display = 'flex';
+    }
+    function closePomodoroHelp(e) {
+        if (e && e.target !== document.getElementById('pomodoroHelpOverlay')) return;
+        document.getElementById('pomodoroHelpOverlay').style.display = 'none';
+    }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') document.getElementById('pomodoroHelpOverlay').style.display = 'none';
+    });
+</script>

@@ -1,0 +1,824 @@
+<section id="gaming" class="pane">
+    <div class="header">
+        <h2 style="background:var(--gradient-secondary); -webkit-background-clip:text; background-clip:text; color:transparent;">🎮 Gaming Center</h2>
+        <p>Relax and train your brain with interactive games</p>
+    </div>
+    
+    <div class="card-glass" style="max-width: 900px; margin: 0 auto; text-align:center; position: relative; overflow: visible; max-height: none; padding-right: 0;">
+        <div class="game-header">
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label" style="color:var(--brand-primary);">🏆 High Score</span>
+                    <span class="stat-value" id="highScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label" style="color:var(--brand-secondary);">⚡ Streak</span>
+                    <span class="stat-value" id="currentStreak">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label" style="color:var(--brand-tertiary);">⏱️ Time</span>
+                    <span class="stat-value" id="gameTime">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label" style="color:var(--brand-quaternary);">🎯 Level</span>
+                    <span class="stat-value" id="gameLevel">1</span>
+                </div>
+            </div>
+            <div class="game-controls-header">
+                <button class="btn btn-ghost" onclick="resetAllProgress()" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
+                    <span>🔄</span> Reset Progress
+                </button>
+            </div>
+        </div>
+        
+        <div class="game-tabs">
+            <button class="btn game-tab active" onclick="showGame('memory')" data-game="memory">
+                <span class="tab-icon">🧠</span>
+                <span class="tab-text">Memory Match</span>
+            </button>
+            <button class="btn btn-ghost game-tab" onclick="showGame('reaction')" data-game="reaction">
+                <span class="tab-icon">⚡</span>
+                <span class="tab-text">Reaction Clicker</span>
+            </button>
+            <button class="btn btn-ghost game-tab" onclick="showGame('puzzle')" data-game="puzzle">
+                <span class="tab-icon">🧩</span>
+                <span class="tab-text">Number Puzzle</span>
+            </button>
+        </div>
+        
+        <div id="gameMemory" class="game-content active">
+            <div class="game-intro">
+                <h3 style="color:var(--brand-primary); margin-bottom:0.5rem;">🧠 Memory Match</h3>
+                <p style="color:var(--text-muted); margin-bottom:1.5rem;">Match the pairs and test your memory!</p>
+                <div class="difficulty-selector">
+                    <button class="difficulty-btn active" data-level="easy">Easy (4x3)</button>
+                    <button class="difficulty-btn" data-level="medium">Medium (4x4)</button>
+                    <button class="difficulty-btn" data-level="hard">Hard (6x4)</button>
+                    <button class="difficulty-btn" data-level="expert">Expert (6x6)</button>
+                </div>
+            </div>
+            <div class="memory-grid" id="memoryGrid"></div>
+            <div class="game-controls">
+                <button class="btn" onclick="initMemoryGame()">
+                    <span>🔄</span> Restart Game
+                </button>
+                <button class="btn btn-ghost" onclick="showHint()">
+                    <span>💡</span> Hint
+                </button>
+                <button class="btn btn-ghost" onclick="pauseGame()">
+                    <span>⏸️</span> Pause
+                </button>
+            </div>
+            <div class="game-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="memoryProgress"></div>
+                </div>
+                <span class="progress-text">Moves: <span id="moveCount">0</span> | Pairs: <span id="pairCount">0</span> | Time: <span id="gameTimer">00:00</span></span>
+            </div>
+        </div>
+        
+        <div id="gameReaction" class="game-content">
+            <div class="game-intro">
+                <h3 style="color:var(--brand-secondary); margin-bottom:0.5rem;">⚡ Reaction Clicker</h3>
+                <p style="color:var(--text-muted); margin-bottom:1.5rem;">Click the target as fast as you can when it appears!</p>
+                <div class="reaction-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Best Time</span>
+                        <span class="stat-value" id="bestReactionTime">---</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Average</span>
+                        <span class="stat-value" id="avgReactionTime">---</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Hits</span>
+                        <span class="stat-value" id="reactionHits">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reaction-controls">
+                <button class="btn" id="reactionStartBtn">
+                    <span>▶️</span> Start Reaction Test
+                </button>
+                <button class="btn btn-ghost" onclick="resetReactionStats()">
+                    <span>🔄</span> Reset Stats
+                </button>
+                <button class="btn btn-ghost" onclick="changeReactionMode()">
+                    <span>⚙️</span> Mode: Easy
+                </button>
+            </div>
+            
+            <div id="reactionResult" class="reaction-result"></div>
+            
+            <div class="reaction-area" id="reactionArea">
+                <div class="reaction-hint" id="reactionHint">
+                    <span class="hint-icon">👁️</span>
+                    <span class="hint-text">Wait for target...</span>
+                </div>
+                <div class="reaction-target" id="reactionTarget"></div>
+                <div class="reaction-grid" id="reactionGrid"></div>
+            </div>
+        </div>
+        
+        <div id="gamePuzzle" class="game-content">
+            <div class="game-intro">
+                <h3 style="color:var(--brand-quaternary); margin-bottom:0.5rem;">🧩 Number Puzzle</h3>
+                <p style="color:var(--text-muted); margin-bottom:1.5rem;">Arrange numbers in order to win!</p>
+                <div class="puzzle-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Moves</span>
+                        <span class="stat-value" id="puzzleMoves">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Best</span>
+                        <span class="stat-value" id="puzzleBest">---</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="puzzle-controls">
+                <button class="btn" onclick="initPuzzleGame()">
+                    <span>🔄</span> New Game
+                </button>
+                <button class="btn btn-ghost" onclick="solvePuzzle()">
+                    <span>💡</span> Show Solution
+                </button>
+                <select class="puzzle-size" onchange="changePuzzleSize(this.value)">
+                    <option value="3">3x3</option>
+                    <option value="4">4x4</option>
+                    <option value="5">5x5</option>
+                </select>
+            </div>
+            
+            <div class="puzzle-container" id="puzzleContainer">
+                <div class="puzzle-grid" id="puzzleGrid"></div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        /* Game container styles */
+        #gaming.pane {
+            padding-right: 0 !important;
+            margin-right: 0 !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        
+        #gaming .card-glass {
+            padding-right: 0 !important;
+            box-sizing: border-box;
+            margin-right: 0 !important;
+            max-width: 100% !important;
+        }
+        
+        #gaming * {
+            box-sizing: border-box;
+        }
+        
+        .game-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .game-controls-header {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 0.5rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-glass);
+            min-width: 100px;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .stat-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-value {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        
+        .game-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .game-tab {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+        }
+        
+        .game-tab.active {
+            background: var(--gradient-secondary);
+            box-shadow: var(--shadow-glow-secondary);
+        }
+        
+        .tab-icon {
+            font-size: 1.2rem;
+        }
+        
+                
+        .game-content {
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+        
+        .game-content.active {
+            display: block;
+        }
+        
+        .game-intro {
+            margin-bottom: 2rem;
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .difficulty-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-glass);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .difficulty-btn.active {
+            background: var(--brand-primary);
+            color: white;
+            border-color: var(--brand-primary);
+        }
+        
+        .difficulty-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .memory-grid {
+            display: grid;
+            gap: 0.75rem;
+            margin: 2rem auto;
+            justify-content: center;
+            max-width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .memory-card {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-main);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .memory-card:hover::before {
+            opacity: 1;
+        }
+        
+        .memory-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .memory-card.flipped {
+            background: var(--bg-card);
+            border: 2px solid var(--brand-primary);
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card.matched {
+            background: var(--gradient-secondary);
+            animation: bounce 0.6s ease-out;
+            pointer-events: none;
+        }
+        
+        .game-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        
+        .game-progress {
+            margin-top: 1.5rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-card);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-main);
+            border-radius: var(--radius-full);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .progress-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .reaction-stats {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .stat-box {
+            background: var(--bg-card);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-glass);
+            text-align: center;
+        }
+        
+        .reaction-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        
+        .reaction-result {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-glass);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .reaction-area {
+            position: relative;
+            height: 300px;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-glass);
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .reaction-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .hint-icon {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .reaction-target {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-secondary);
+            border-radius: 50%;
+            display: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-glow-secondary);
+            animation: pulse 1s ease-in-out infinite;
+        }
+        
+        .reaction-target.show {
+            display: block;
+        }
+        
+        .reaction-grid {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border-glass);
+        }
+        
+        .reaction-cell {
+            background: var(--bg-card);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .reaction-cell:hover {
+            background: var(--bg-card-hover);
+        }
+        
+        /* Puzzle Game Styles */
+        .puzzle-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .puzzle-grid {
+            display: grid;
+            gap: 2px;
+            background: var(--border-glass);
+            padding: 2px;
+            border-radius: var(--radius-md);
+            position: relative;
+        }
+        
+        .puzzle-tile {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-main);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .puzzle-tile:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .puzzle-tile.empty {
+            background: transparent;
+            cursor: default;
+        }
+        
+        .puzzle-tile.empty:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .puzzle-tile.correct {
+            background: var(--gradient-secondary);
+            animation: bounce 0.5s ease-out;
+        }
+        
+        .puzzle-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .puzzle-size {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-glass);
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        
+        /* Improved animations */
+        @keyframes bounce {
+            0%, 20%, 60%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            80% { transform: translateY(-10px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Light mode improvements */
+        [data-theme="light"] .puzzle-tile {
+            background: var(--gradient-main);
+        }
+        
+        [data-theme="light"] .puzzle-tile.empty {
+            background: rgba(248, 250, 252, 0.8);
+        }
+        
+        @media (max-width: 600px) {
+            .game-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .stat-item {
+                min-width: auto;
+            }
+            
+            .memory-card {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .game-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-tab {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+            
+            .puzzle-tile {
+                width: 50px;
+                height: 50px;
+                font-size: 1rem;
+            }
+            
+            .reaction-area {
+                height: 250px;
+            }
+            
+            .reaction-target {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .difficulty-selector {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .difficulty-btn {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .game-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-controls button {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-glass {
+                margin: 0 1rem;
+                max-width: none;
+            }
+            
+            .memory-card {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .puzzle-tile {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+            
+            .game-tabs button {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .tab-icon {
+                font-size: 1rem;
+            }
+            
+            .tab-text {
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Enhanced animations and transitions */
+        .memory-card {
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card.matched {
+            animation: matchPulse 0.6s ease-out;
+            pointer-events: none;
+        }
+        
+        @keyframes matchPulse {
+            0% { transform: scale(1) rotateY(180deg); }
+            50% { transform: scale(1.1) rotateY(180deg); }
+            100% { transform: scale(1) rotateY(180deg); }
+        }
+        
+        .reaction-target.show {
+            animation: targetPulse 0.8s ease-in-out infinite;
+        }
+        
+        @keyframes targetPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .puzzle-tile {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .puzzle-tile:active {
+            transform: scale(0.95);
+        }
+        
+        /* Game completion animations */
+        .game-complete {
+            animation: gameCompleteCelebration 1s ease-out;
+        }
+        
+        @keyframes gameCompleteCelebration {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Improved hover states */
+        .game-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 92, 255, 0.3);
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Loading states */
+        .game-loading {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: loadingShimmer 1.5s infinite;
+        }
+        
+        @keyframes loadingShimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Accessibility improvements */
+        .game-tab:focus,
+        .memory-card:focus,
+        .puzzle-tile:focus,
+        .reaction-target:focus {
+            outline: 2px solid var(--brand-primary);
+            outline-offset: 2px;
+        }
+        
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .memory-card,
+            .puzzle-tile {
+                border: 2px solid var(--text-main);
+            }
+            
+            .game-tab {
+                border: 2px solid var(--text-main);
+            }
+        }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            .memory-card,
+            .puzzle-tile,
+            .reaction-target,
+            .game-tab {
+                transition: none;
+                animation: none;
+            }
+            
+            .memory-card.flipped {
+                transform: none;
+                background: var(--bg-card);
+                border: 2px solid var(--brand-primary);
+            }
+        }
+        
+        /* Combo animation */
+        @keyframes comboPopup {
+            0% {
+                transform: scale(0.8) translateY(20px);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1) translateY(-5px);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .combo-indicator {
+            animation: comboPopup 1s ease-out;
+        }
+    </style>
+</section>

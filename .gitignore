@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Django
+*.log
+*.pot
+*.pyc
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+/static/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Virtual environment (already covered)
+venv/
+jarwis_env/
+
+# Database backups
+*.sql
+*.sqlite3
+chroma_db/
+/chroma_db/a9b929cd-a8e3-4d02-a115-cef790032453
+/chroma_db/5958e2f1-4c67-47f5-94d0-985a718dfb25
+
+# Migrations (uncomment if you want to exclude migrations)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Logs
+logs/
+*.log
+
+# OS metadata
+.directory
+*.bak
+
+# Project specific
+pdfs/*.pdf
+avatars/
+*.py~

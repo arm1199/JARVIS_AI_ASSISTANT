@@ -1,0 +1,652 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JARVIS — Academic AI Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'jarwis_app/images/favicon.svg' %}">
+
+  <meta name="description"
+    content="JARVIS — AI-powered digital learning and productivity platform for classes, planning, motivation, and integrations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <link rel="stylesheet" href="{% static 'jarwis_app/css/style.css' %}" />
+  <script src="{% static 'jarwis_app/js/script.js' %}" defer></script>
+</head>
+
+<body>
+  <header class="site">
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">J</div>
+          <div>
+            <h1>JARVIS</h1>
+            <p data-i18n="brand_sub">Academic AI Assistant</p>
+          </div>
+        </div>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="menu-overlay"></div>
+        <div class="menu">
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#problems" data-i18n="nav_problems">Problems → Solutions</a>
+          <a href="#integrations" data-i18n="nav_integrations">Integrations</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+          <a class="btn btn-primary" href="{% url 'jarwis' %}" data-i18n="nav_demo">Try demo</a>
+          <!-- Language switcher -->
+          <div class="lang-switcher">
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="hy">ՀՅ</button>
+            <button class="lang-btn" data-lang="fr">FR</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="orb"></div>
+    <div class="orb orb2"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge" data-aos="fade-right" data-i18n="hero_badge">🚀 Next‑gen learning • Context‑aware AI</div>
+        <h1 class="hero-title" data-aos="fade-up" data-aos-delay="80">
+          <span data-i18n="hero_title1">The whole university in</span><br>
+          <span class="gradient-text" data-i18n="hero_title2">one smart interface</span>
+        </h1>
+        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="140" data-i18n="hero_subtitle">
+          JARVIS combines student planning, classes, reminders, and motivational games – connecting university databases and your tools: Google Calendar, Mail, LMS, Telegram bot.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="{% url 'jarwis' %}" data-i18n="hero_cta">Try demo</a>
+        </div>
+        <div class="hero-stats stat" aria-hidden="true">
+          <div class="stat-item kpi">
+            <h3 id="kpi-1">0%</h3>
+            <p data-i18n="stat1">Faster organisational flow</p>
+          </div>
+          <div class="kpi">
+            <h3 id="kpi-2">0+</h3>
+            <p data-i18n="stat2">Gamified sessions per month</p>
+          </div>
+          <div class="kpi">
+            <h3 id="kpi-3">0x</h3>
+            <p data-i18n="stat3">Study retention increase</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="glass">
+          <span data-i18n="focus_mode">🎯 Focus Mode</span>
+          <span class="tag" data-i18n="focus_tag">Pomodoro • Stats</span>
+        </div>
+        <div class="mock" data-aos="zoom-in" data-aos-delay="120">
+          <div class="top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="body">
+            <div class="floating-card" id="floating-card">
+              <h4 data-i18n="todo_title">To‑Do + Reminder</h4>
+              <div class="tag" data-i18n="todo_tag">AI Assist</div>
+              <ul style="margin:.4rem 0 0 1rem; line-height:1.6">
+                <li data-i18n="todo_item1">📘 Math exam plan — Monday</li>
+                <li data-i18n="todo_item2">✉️ Academic office — Erasmus application</li>
+                <li data-i18n="todo_item3">⏱️ Pomodoro — 25 min</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problems">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="problems_title">Problems JARVIS solves</h2>
+        <p class="section-desc" data-i18n="problems_desc">Presented as “Problem → Solution”</p>
+      </div>
+      <div class="ps-grid">
+        <!-- Problem 1 -->
+        <div class="card problem" data-aos="fade-up">
+          <span class="tag" data-i18n="problem1_tag">Information scattering</span>
+          <h3 data-i18n="problem1_title">Can't find exam dates, LMS links?</h3>
+          <p class="muted" data-i18n="problem1_text">Multiple platforms, chaotic notes, forgotten reminders.</p>
+        </div>
+        <div class="card solution" data-aos="fade-up" data-aos-delay="60">
+          <span class="tag" data-i18n="solution1_tag">Solution</span>
+          <h3 data-i18n="solution1_title">Everything in one place + contextual search</h3>
+          <p class="muted" data-i18n="solution1_text">Unified schedule, links, LMS, incoming/outgoing tasks with smart search and filters.</p>
+        </div>
+        <!-- Problem 2 -->
+        <div class="card problem" data-aos="fade-up">
+          <span class="tag" data-i18n="problem2_tag">Lack of personalisation</span>
+          <h3 data-i18n="problem2_title">Generic AI doesn't understand university rules</h3>
+          <p class="muted" data-i18n="problem2_text">Search results don't match your faculty context.</p>
+        </div>
+        <div class="card solution" data-aos="fade-up" data-aos-delay="60">
+          <span class="tag" data-i18n="solution2_tag">Solution</span>
+          <h3 data-i18n="solution2_title">Context‑aware AI connected to university databases</h3>
+          <p class="muted" data-i18n="solution2_text">Linked to UFAR/university data, curriculum, and regulations for precise advice.</p>
+        </div>
+        <!-- Problem 3 -->
+        <div class="card problem" data-aos="fade-up">
+          <span class="tag" data-i18n="problem3_tag">Motivation drop</span>
+          <h3 data-i18n="problem3_title">Interest fades during long courses</h3>
+          <p class="muted" data-i18n="problem3_text">Unengaging methodology, no game loop.</p>
+        </div>
+        <div class="card solution" data-aos="fade-up" data-aos-delay="60">
+          <span class="tag" data-i18n="solution3_tag">Solution</span>
+          <h3 data-i18n="solution3_title">Gamification: quizzes, battles, levels</h3>
+          <p class="muted" data-i18n="solution3_text">XP, streaks, leaderboard, clan games, achievements to boost retention.</p>
+        </div>
+        <!-- Problem 4 -->
+        <div class="card problem" data-aos="fade-up">
+          <span class="tag" data-i18n="problem4_tag">Time management</span>
+          <h3 data-i18n="problem4_title">No convenient tools for planning</h3>
+          <p class="muted" data-i18n="problem4_text">Start late, miss deadlines, don't track progress.</p>
+        </div>
+        <div class="card solution" data-aos="fade-up" data-aos-delay="60">
+          <span class="tag" data-i18n="solution4_tag">Solution</span>
+          <h3 data-i18n="solution4_title">To‑Do, Reminder, Focus Timer, Study Stats</h3>
+          <p class="muted" data-i18n="solution4_text">AI‑assisted task creation, smart reminders, and progress dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="features_title">Core features</h2>
+        <p class="section-desc" data-i18n="features_desc">Academic assistant • Educational tools • Gamification • Integrations</p>
+      </div>
+      <div class="card-grid">
+        <div class="glass-card" data-aos="fade-up">
+          <div class="icon">🧠</div>
+          <h3 data-i18n="feature1_title">Academic AI Assistant</h3>
+          <p class="muted" data-i18n="feature1_text">Answers exam, schedule, programme questions; explains complex topics step‑by‑step and “remembers” your learning pace.</p>
+        </div>
+        <div class="glass-card" data-aos="fade-up" data-aos-delay="60">
+          <div class="icon">📚</div>
+          <h3 data-i18n="feature2_title">Educational tools</h3>
+          <p class="muted" data-i18n="feature2_text">To‑Do + Reminder, Focus Mode (Pomodoro), Visual Mind Maps, Digital Library, Scholarship assistant.</p>
+        </div>
+        <div class="glass-card" data-aos="fade-up" data-aos-delay="120">
+          <div class="icon">🎮</div>
+          <h3 data-i18n="feature3_title">Gamification & Community</h3>
+          <p class="muted" data-i18n="feature3_text">Subject quizzes, team battles with leaderboards, individual tests (learning style, motivation, memory type).</p>
+        </div>
+        <div class="glass-card" data-aos="fade-up">
+          <div class="icon">🧩</div>
+          <h3 data-i18n="feature4_title">Integrations</h3>
+          <p class="muted" data-i18n="feature4_text">LMS, Google Calendar, Mail, Telegram bot, OAuth/JWT, REST API for connecting other universities/platforms.</p>
+        </div>
+        <div class="glass-card" data-aos="fade-up" data-aos-delay="60">
+          <div class="icon">🔒</div>
+          <h3 data-i18n="feature5_title">Data protection</h3>
+          <p class="muted" data-i18n="feature5_text">Secured profile access, granular permissions, audit trail.</p>
+        </div>
+        <div class="glass-card" data-aos="fade-up" data-aos-delay="120">
+          <div class="icon">📈</div>
+          <h3 data-i18n="feature6_title">Analytics dashboard</h3>
+          <p class="muted" data-i18n="feature6_text">Usage, retention, completion rate, expert reports for admins.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="integrations">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="integrations_title">Integrations</h2>
+        <p class="section-desc" data-i18n="integrations_desc">Connect your tools — get started immediately</p>
+      </div>
+      <div class="integrations-grid" data-aos="zoom-in">
+        <div class="intg">📧 Gmail</div>
+        <div class="intg">📆 Google Calendar</div>
+        <div class="intg">📚 LMS</div>
+        <div class="intg">💬 Telegram Bot</div>
+        <div class="intg">🔐 OAuth / JWT</div>
+        <div class="intg">🌐 REST API</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="testimonials_title">What students say</h2>
+        <p class="section-desc" data-i18n="testimonials_desc">Auto‑scrolling testimonials</p>
+      </div>
+      <div class="marquee-wrapper">
+        <div class="marquee" id="marquee">
+          <div class="quote" data-speed="1.0">
+            <p data-i18n="quote1">“Finally everything in one place – I no longer miss deadlines.”</p>
+            <div class="who" data-i18n="quote1_author">Ani • IMA 1st year</div>
+          </div>
+          <div class="quote" data-speed="0.9">
+            <p data-i18n="quote2">“Focus mode literally saved my exam season.”</p>
+            <div class="who" data-i18n="quote2_author">Aram • Law</div>
+          </div>
+          <div class="quote" data-speed="1.1">
+            <p data-i18n="quote3">“JARVIS understands our university rules – not just a generic chatbot.”</p>
+            <div class="who" data-i18n="quote3_author">Mariam • Management</div>
+          </div>
+          <div class="quote" data-speed="0.85">
+            <p data-i18n="quote4">“The leaderboard turned my group study into a game.”</p>
+            <div class="who" data-i18n="quote4_author">Narek • IT</div>
+          </div>
+          <div class="quote" data-speed="1.2">
+            <p data-i18n="quote5">“The Scholarship assistant found a great programme for me.”</p>
+            <div class="who" data-i18n="quote5_author">Siranush • Finance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="faq_title">Frequently asked questions</h2>
+        <p class="section-desc" data-i18n="faq_desc">More details – full transparency</p>
+      </div>
+      <div class="faq">
+        <details class="accordion">
+          <summary data-i18n="faq1_q">How does JARVIS connect to university databases?</summary>
+          <div class="content" data-i18n="faq1_a">We set up secure read‑only connections or use REST/SOAP endpoints with OAuth/JWT flows.</div>
+        </details>
+        <details class="accordion">
+          <summary data-i18n="faq2_q">Is my data secure?</summary>
+          <div class="content" data-i18n="faq2_a">Yes – role‑based permissions, audit trail, encryption at rest and in transit.</div>
+        </details>
+        <details class="accordion">
+          <summary data-i18n="faq3_q">Does it work offline?</summary>
+          <div class="content" data-i18n="faq3_a">Core AI requires internet, but some modules work offline with cache.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="container">
+      <div class="cta-block" data-aos="zoom-in">
+        <div>
+          <h3 style="margin:.2rem 0 .4rem" data-i18n="cta_title">Ready to try JARVIS?</h3>
+          <p class="muted" style="margin:0" data-i18n="cta_sub">Start the demo and get a trial tailored to your faculty.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'jarwis' %}" data-i18n="cta_btn">Try demo</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap">
+      <div>© <span id="year"></span> JARVIS • Academic AI</div>
+      <div style="display:flex; gap:1rem">
+        <a href="#features" data-i18n="footer_features">Features</a>
+        <a href="#integrations" data-i18n="footer_integrations">Integrations</a>
+        <a href="#faq" data-i18n="footer_faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/lenis@1.0.44/dist/lenis.min.js"></script>
+
+  <script>
+    // ================= MULTILINGUAL SUPPORT =================
+    const translations = {
+      en: {
+        // brand
+        brand_sub: "Academic AI Assistant",
+        // navigation
+        nav_features: "Features",
+        nav_problems: "Problems → Solutions",
+        nav_integrations: "Integrations",
+        nav_faq: "FAQ",
+        nav_demo: "Try demo",
+        // hero
+        hero_badge: "🚀 Next‑gen learning • Context‑aware AI",
+        hero_title1: "The whole university in",
+        hero_title2: "one smart interface",
+        hero_subtitle: "JARVIS combines student planning, classes, reminders, and motivational games – connecting university databases and your tools: Google Calendar, Mail, LMS, Telegram bot.",
+        hero_cta: "Try demo",
+        stat1: "Faster organisational flow",
+        stat2: "Gamified sessions per month",
+        stat3: "Study retention increase",
+        focus_mode: "🎯 Focus Mode",
+        focus_tag: "Pomodoro • Stats",
+        todo_title: "To‑Do + Reminder",
+        todo_tag: "AI Assist",
+        todo_item1: "📘 Math exam plan — Monday",
+        todo_item2: "✉️ Academic office — Erasmus application",
+        todo_item3: "⏱️ Pomodoro — 25 min",
+        // problems section
+        problems_title: "Problems JARVIS solves",
+        problems_desc: "Presented as “Problem → Solution”",
+        problem1_tag: "Information scattering",
+        problem1_title: "Can't find exam dates, LMS links?",
+        problem1_text: "Multiple platforms, chaotic notes, forgotten reminders.",
+        solution1_tag: "Solution",
+        solution1_title: "Everything in one place + contextual search",
+        solution1_text: "Unified schedule, links, LMS, incoming/outgoing tasks with smart search and filters.",
+        problem2_tag: "Lack of personalisation",
+        problem2_title: "Generic AI doesn't understand university rules",
+        problem2_text: "Search results don't match your faculty context.",
+        solution2_tag: "Solution",
+        solution2_title: "Context‑aware AI connected to university databases",
+        solution2_text: "Linked to UFAR/university data, curriculum, and regulations for precise advice.",
+        problem3_tag: "Motivation drop",
+        problem3_title: "Interest fades during long courses",
+        problem3_text: "Unengaging methodology, no game loop.",
+        solution3_tag: "Solution",
+        solution3_title: "Gamification: quizzes, battles, levels",
+        solution3_text: "XP, streaks, leaderboard, clan games, achievements to boost retention.",
+        problem4_tag: "Time management",
+        problem4_title: "No convenient tools for planning",
+        problem4_text: "Start late, miss deadlines, don't track progress.",
+        solution4_tag: "Solution",
+        solution4_title: "To‑Do, Reminder, Focus Timer, Study Stats",
+        solution4_text: "AI‑assisted task creation, smart reminders, and progress dashboard.",
+        // features
+        features_title: "Core features",
+        features_desc: "Academic assistant • Educational tools • Gamification • Integrations",
+        feature1_title: "Academic AI Assistant",
+        feature1_text: "Answers exam, schedule, programme questions; explains complex topics step‑by‑step and “remembers” your learning pace.",
+        feature2_title: "Educational tools",
+        feature2_text: "To‑Do + Reminder, Focus Mode (Pomodoro), Visual Mind Maps, Digital Library, Scholarship assistant.",
+        feature3_title: "Gamification & Community",
+        feature3_text: "Subject quizzes, team battles with leaderboards, individual tests (learning style, motivation, memory type).",
+        feature4_title: "Integrations",
+        feature4_text: "LMS, Google Calendar, Mail, Telegram bot, OAuth/JWT, REST API for connecting other universities/platforms.",
+        feature5_title: "Data protection",
+        feature5_text: "Secured profile access, granular permissions, audit trail.",
+        feature6_title: "Analytics dashboard",
+        feature6_text: "Usage, retention, completion rate, expert reports for admins.",
+        // integrations
+        integrations_title: "Integrations",
+        integrations_desc: "Connect your tools — get started immediately",
+        // testimonials
+        testimonials_title: "What students say",
+        testimonials_desc: "Auto‑scrolling testimonials",
+        quote1: "“Finally everything in one place – I no longer miss deadlines.”",
+        quote1_author: "Ani • IMA 1st year",
+        quote2: "“Focus mode literally saved my exam season.”",
+        quote2_author: "Aram • Law",
+        quote3: "“JARVIS understands our university rules – not just a generic chatbot.”",
+        quote3_author: "Mariam • Management",
+        quote4: "“The leaderboard turned my group study into a game.”",
+        quote4_author: "Narek • IT",
+        quote5: "“The Scholarship assistant found a great programme for me.”",
+        quote5_author: "Siranush • Finance",
+        // faq
+        faq_title: "Frequently asked questions",
+        faq_desc: "More details – full transparency",
+        faq1_q: "How does JARVIS connect to university databases?",
+        faq1_a: "We set up secure read‑only connections or use REST/SOAP endpoints with OAuth/JWT flows.",
+        faq2_q: "Is my data secure?",
+        faq2_a: "Yes – role‑based permissions, audit trail, encryption at rest and in transit.",
+        faq3_q: "Does it work offline?",
+        faq3_a: "Core AI requires internet, but some modules work offline with cache.",
+        // cta
+        cta_title: "Ready to try JARVIS?",
+        cta_sub: "Start the demo and get a trial tailored to your faculty.",
+        cta_btn: "Try demo",
+        // footer
+        footer_features: "Features",
+        footer_integrations: "Integrations",
+        footer_faq: "FAQ"
+      },
+      hy: {
+        brand_sub: "Ակադեմիական AI օգնական",
+        nav_features: "Հնարավորություններ",
+        nav_problems: "Խնդիրներ → Լուծումներ",
+        nav_integrations: "Ինտեգրացիաներ",
+        nav_faq: "ՀՏՀ",
+        nav_demo: "Փորձել demo",
+        hero_badge: "🚀 Նոր սերնդի ուսուցում • Context-aware AI",
+        hero_title1: "Ամբողջ համալսարանը",
+        hero_title2: "մեկ խելացի ինտերֆեյսում",
+        hero_subtitle: "JARVIS-ը միավորում է ուսանողի պլանավորումը, դասերը, հիշեցումները և մոտիվացիոն խաղերը՝ կապելով բուհի տվյալների բազաները և ձեր գործիքները՝ Google Calendar, Mail, LMS, Telegram-bot։",
+        hero_cta: "Փորձել demo",
+        stat1: "Ավելի արագ կազմակերպչական հոսք",
+        stat2: "Gamified պարտիաներ ամիսը",
+        stat3: "Ուսման պահման աճ",
+        focus_mode: "🎯 Focus Mode",
+        focus_tag: "Pomodoro • Stats",
+        todo_title: "To-Do + Reminder",
+        todo_tag: "AI Assist",
+        todo_item1: "📘 Մաթ. քննության պլան — երկուշաբթի",
+        todo_item2: "✉️ Ուս. բաժին — դիմում Erasmus",
+        todo_item3: "⏱️ Pomodoro — 25 րոպե",
+        problems_title: "Խնդիրներ, որոնք լուծում է JARVIS-ը",
+        problems_desc: "Ձևակերպված է «Խնդիր → Լուծում» ձևով",
+        problem1_tag: "Տեղեկատվության ցրվածություն",
+        problem1_title: "Չեք գտնում քննության օրերը, LMS հղումները",
+        problem1_text: "Բազմաթիվ հարթակներ, քաոսային նշումներ և մոռացված reminder-ներ։",
+        solution1_tag: "Լուծում",
+        solution1_title: "Ամեն ինչ՝ մեկ տեղում + կոնտեքստային որոնում",
+        solution1_text: "Միավորած ժամպլան, հղումներ, LMS, մուտքային և ելքային առաջադրանքներ՝ սմարթ որոնմամբ և ֆիլտրերով։",
+        problem2_tag: "Անհատականացման պակաս",
+        problem2_title: "Ընդհանուր AI-երը չեն հասկանում բուհի կանոնները",
+        problem2_text: "Որոնման պատասխանը չի համապատասխանում ձեր ֆակուլտետի կոնտեքստին։",
+        solution2_tag: "Լուծում",
+        solution2_title: "Context-aware AI կապով բուհի բազաներին",
+        solution2_text: "UFAR/բուհի տվյալների, ուսումնական պլանի և կանոնակարգերի հետ կապ՝ ճշգրիտ խորհուրդների համար։",
+        problem3_tag: "Մոտիվացիայի անկում",
+        problem3_title: "Երկար դասընթացների ընթացքում հետաքրքրությունը նվազում է",
+        problem3_text: "Անհետաքրքիր մեթոդաբանություն և առանց game loop-ի ուսուցում։",
+        solution3_tag: "Լուծում",
+        solution3_title: "Gamification՝ quiz-եր, մարտեր, մակարդակներ",
+        solution3_text: "XP, streaks, leaderboard, կլանային խաղեր և նվաճումներ՝ պահման աճի համար։",
+        problem4_tag: "Ժամանակի կառավարում",
+        problem4_title: "Հարմար գործիքներ չկան պլանավորման համար",
+        problem4_text: "Սկսում եք ուշ, մոռանում եք ժամկետները, չեք հետևում առաջընթացին։",
+        solution4_tag: "Լուծում",
+        solution4_title: "To-Do, Reminder, Focus Timer, Study Stats",
+        solution4_text: "AI-assisted առաջադրանքների ստեղծում, խելացի հիշեցումներ և առաջընթացի վահանակ։",
+        features_title: "Հիմնական հնարավորությունները",
+        features_desc: "Ակադեմիական օգնական • Կրթական գործիքներ • Gamification • Ինտեգրացիաներ",
+        feature1_title: "Ակադեմիական AI օգնական",
+        feature1_text: "Պատասխանում է քննությունների, դասացուցակների, ծրագրերի հարցերին, բացատրում է բարդ թեմաները քայլ առ քայլ և «հիշում» ձեր ուսման տեմպը։",
+        feature2_title: "Կրթական գործիքներ",
+        feature2_text: "To-Do + Reminder, Focus Mode (Pomodoro), Visual Mind քարտեզներ, Թվային գրադարան, Scholarship assistant։",
+        feature3_title: "Gamification & Community",
+        feature3_text: "Առարկայական quiz-եր, թիմային մարտեր leaderboard-ով, անհատական թեստեր (սովորելու ոճ, մոտիվացիա, հիշողության տիպ)։",
+        feature4_title: "Ինտեգրացիա",
+        feature4_text: "LMS, Google Calendar, Mail, Telegram-bot, OAuth/JWT, REST API՝ այլ բուհերի/հարթակների հետ կապի համար։",
+        feature5_title: "Տվյալների պաշտպանություն",
+        feature5_text: "Պրոֆիլային տվյալների պաշտպանված մուտք, granular իրավասություններ և audit trail։",
+        feature6_title: "Analytics վահանակ",
+        feature6_text: "Use, retention, completion rate, փորձագիտական ռեպորտեր ադմինների համար։",
+        integrations_title: "Ինտեգրացիաներ",
+        integrations_desc: "Միացրեք ձեր գործիքները՝ սկսել անմիջապես",
+        testimonials_title: "Ինչ են ասում ուսանողները",
+        testimonials_desc: "Սահող կարծիքներ (auto-marquee)",
+        quote1: "«Վերջապես մեկ տեղում ամեն ինչ. չեմ կորցնում ժամկետները»",
+        quote1_author: "Անի • IMA 1-курс",
+        quote2: "«Focus mode-ը բառացիորեն փրկեց քննաշրջանը»",
+        quote2_author: "Արամ • ԼԾ",
+        quote3: "«JARVIS-ը հասկանում է մեր բուհի կանոնները, ոչ թե ընդհանուր chatbot է»",
+        quote3_author: "Մարիամ • ՄՖ",
+        quote4: "«Leaderboard-ը դարձրել է իմ խմբախոսության դասը խաղ»",
+        quote4_author: "Նարեկ • ՏՏ",
+        quote5: "«Scholarship assistant-ը գտավ հիանալի ծրագիր ինձ համար»",
+        quote5_author: "Սիրանուշ • ՀԱ",
+        faq_title: "Հաճախ տրվող հարցեր",
+        faq_desc: "Ավելի շատ մանրամասներ՝ թափանցիկությամբ",
+        faq1_q: "Ինչպե՞ս է JARVIS-ը միանում բուհի բազաներին։",
+        faq1_a: "Սահմանում ենք անվտանգ read-only միացումներ կամ օգտագործում ենք REST/SOAP endpoint-ներ՝ OAuth/JWT հոսքերով։",
+        faq2_q: "Արդյո՞ք տվյալները անվտանգ են։",
+        faq2_a: "Այո․ կիրառվում են role-based իրավունքներ, audit trail, գաղտնագրում հանգիստ և փոխանցման պահին։",
+        faq3_q: "Արդյո՞ք աշխատում է առանց ինտերնետի։",
+        faq3_a: "Հիմնական AI-ն աշխատում է առցանց, բայց որոշ մոդուլներ՝ offline cache-ով։",
+        cta_title: "Պատրա՞ստ եք փորձել JARVIS-ը",
+        cta_sub: "Միացրեք demo-ն և ստացեք ձեր ֆակուլտետի կոնտեքստով փորձարկում։",
+        cta_btn: "Փորձել demo",
+        footer_features: "Հնարավորություններ",
+        footer_integrations: "Ինտեգրացիաներ",
+        footer_faq: "ՀՏՀ"
+      },
+      fr: {
+        brand_sub: "Assistant académique IA",
+        nav_features: "Fonctionnalités",
+        nav_problems: "Problèmes → Solutions",
+        nav_integrations: "Intégrations",
+        nav_faq: "FAQ",
+        nav_demo: "Essayer la démo",
+        hero_badge: "🚀 Apprentissage nouvelle génération • IA contextuelle",
+        hero_title1: "L'université entière dans",
+        hero_title2: "une interface intelligente",
+        hero_subtitle: "JARVIS combine planification étudiante, cours, rappels et jeux de motivation – connectant les bases de données universitaires et vos outils : Google Calendar, Mail, LMS, bot Telegram.",
+        hero_cta: "Essayer la démo",
+        stat1: "Flux organisationnel plus rapide",
+        stat2: "Sessions gamifiées par mois",
+        stat3: "Augmentation de la rétention d'étude",
+        focus_mode: "🎯 Mode Focus",
+        focus_tag: "Pomodoro • Statistiques",
+        todo_title: "À faire + Rappel",
+        todo_tag: "IA Assist",
+        todo_item1: "📘 Plan examen maths — lundi",
+        todo_item2: "✉️ Bureau académique — demande Erasmus",
+        todo_item3: "⏱️ Pomodoro — 25 min",
+        problems_title: "Problèmes résolus par JARVIS",
+        problems_desc: "Présenté comme « Problème → Solution »",
+        problem1_tag: "Dispersion de l'information",
+        problem1_title: "Vous ne trouvez pas les dates d'examen, liens LMS ?",
+        problem1_text: "Plateformes multiples, notes chaotiques, rappels oubliés.",
+        solution1_tag: "Solution",
+        solution1_title: "Tout en un seul endroit + recherche contextuelle",
+        solution1_text: "Emploi du temps unifié, liens, LMS, tâches entrantes/sortantes avec recherche intelligente et filtres.",
+        problem2_tag: "Manque de personnalisation",
+        problem2_title: "L'IA générique ne comprend pas les règles universitaires",
+        problem2_text: "La réponse de recherche ne correspond pas au contexte de votre faculté.",
+        solution2_tag: "Solution",
+        solution2_title: "IA contextuelle connectée aux bases universitaires",
+        solution2_text: "Liée aux données UFAR/université, programme d’études et règlements pour des conseils précis.",
+        problem3_tag: "Baisse de motivation",
+        problem3_title: "L'intérêt diminue pendant les longs cours",
+        problem3_text: "Méthodologie peu engageante, absence de jeu.",
+        solution3_tag: "Solution",
+        solution3_title: "Gamification: quiz, combats, niveaux",
+        solution3_text: "XP, séquences, classement, jeux de clan, succès pour booster la rétention.",
+        problem4_tag: "Gestion du temps",
+        problem4_title: "Pas d'outils pratiques pour planifier",
+        problem4_text: "Vous commencez tard, oubliez les délais, ne suivez pas les progrès.",
+        solution4_tag: "Solution",
+        solution4_title: "À faire, Rappel, Focus Timer, Statistiques d'étude",
+        solution4_text: "Création de tâches assistée par IA, rappels intelligents et tableau de bord des progrès.",
+        features_title: "Fonctionnalités principales",
+        features_desc: "Assistant académique • Outils éducatifs • Gamification • Intégrations",
+        feature1_title: "Assistant académique IA",
+        feature1_text: "Répond aux questions sur examens, emploi du temps, programmes ; explique les sujets complexes pas à pas et « se souvient » de votre rythme d'apprentissage.",
+        feature2_title: "Outils éducatifs",
+        feature2_text: "À faire + Rappel, Mode Focus (Pomodoro), Cartes mentales visuelles, Bibliothèque numérique, Assistant bourses.",
+        feature3_title: "Gamification & Communauté",
+        feature3_text: "Quiz par matière, combats d'équipe avec classements, tests individuels (style d'apprentissage, motivation, type de mémoire).",
+        feature4_title: "Intégrations",
+        feature4_text: "LMS, Google Calendar, Mail, bot Telegram, OAuth/JWT, API REST pour connecter d'autres universités/plateformes.",
+        feature5_title: "Protection des données",
+        feature5_text: "Accès profil sécurisé, permissions granulaires, piste d'audit.",
+        feature6_title: "Tableau de bord analytique",
+        feature6_text: "Utilisation, rétention, taux d'achèvement, rapports experts pour les administrateurs.",
+        integrations_title: "Intégrations",
+        integrations_desc: "Connectez vos outils — commencez immédiatement",
+        testimonials_title: "Ce que disent les étudiants",
+        testimonials_desc: "Témoignages défilants",
+        quote1: "« Enfin tout au même endroit – je ne rate plus les délais. »",
+        quote1_author: "Ani • IMA 1ère année",
+        quote2: "« Le mode Focus a littéralement sauvé ma session d'examens. »",
+        quote2_author: "Aram • Droit",
+        quote3: "« JARVIS comprend les règles de notre université – pas un chatbot générique. »",
+        quote3_author: "Mariam • Gestion",
+        quote4: "« Le classement a transformé mon étude de groupe en jeu. »",
+        quote4_author: "Narek • Info",
+        quote5: "« L'assistant bourse a trouvé un super programme pour moi. »",
+        quote5_author: "Siranush • Finance",
+        faq_title: "Foire aux questions",
+        faq_desc: "Plus de détails – transparence totale",
+        faq1_q: "Comment JARVIS se connecte-t-il aux bases de données universitaires ?",
+        faq1_a: "Nous établissons des connexions sécurisées en lecture seule ou utilisons des endpoints REST/SOAP avec flux OAuth/JWT.",
+        faq2_q: "Mes données sont-elles sécurisées ?",
+        faq2_a: "Oui – permissions basées sur les rôles, piste d'audit, chiffrement au repos et en transit.",
+        faq3_q: "Fonctionne-t-il hors ligne ?",
+        faq3_a: "L'IA principale nécessite Internet, mais certains modules fonctionnent hors ligne avec cache.",
+        cta_title: "Prêt à essayer JARVIS ?",
+        cta_sub: "Lancez la démo et obtenez un essai adapté à votre faculté.",
+        cta_btn: "Essayer la démo",
+        footer_features: "Fonctionnalités",
+        footer_integrations: "Intégrations",
+        footer_faq: "FAQ"
+      }
+    };
+
+    let currentLang = localStorage.getItem('jarvis_lang') || 'en';
+
+    function updateLanguage(lang) {
+      if (!translations[lang]) return;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+            el.placeholder = translations[lang][key];
+          } else if (el.tagName === 'OPTION') {
+            el.textContent = translations[lang][key];
+          } else if (el.matches('[data-i18n].intg')) {
+            // Already has text, but we set anyway
+            el.textContent = translations[lang][key];
+          } else {
+            el.textContent = translations[lang][key];
+          }
+        }
+      });
+      // Update summary elements inside details (they are not easily selectable via data-i18n if they are the summary)
+      document.querySelectorAll('details.accordion summary').forEach((summary, idx) => {
+        const key = `faq${idx+1}_q`;
+        if (translations[lang][key]) summary.textContent = translations[lang][key];
+      });
+      document.querySelectorAll('details.accordion .content').forEach((content, idx) => {
+        const key = `faq${idx+1}_a`;
+        if (translations[lang][key]) content.textContent = translations[lang][key];
+      });
+      currentLang = lang;
+      localStorage.setItem('jarvis_lang', lang);
+    }
+
+    // Language switcher buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const lang = btn.getAttribute('data-lang');
+        updateLanguage(lang);
+      });
+    });
+
+    // Initial load
+    updateLanguage(currentLang);
+    // Also initialise year and AOS etc.
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Lenis smooth scroll and AOS initialisation (already in script.js but we ensure) -->
+  <script>
+    if (typeof AOS !== 'undefined') {
+      AOS.init({ once: true, offset: 20, duration: 800 });
+    }
+    const lenis = new Lenis({ smoothWheel: true, syncTouch: true });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  </script>
+</body>
+
+</html>
